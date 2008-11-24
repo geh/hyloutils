@@ -22,7 +22,7 @@ main :: IO ()
 main = do args <- getArgs
           case args of
             [inf,outf] -> readFile inf >>=
-                          writeFile outf . write . rename . rewriteAll . parse
+                          writeFile outf . write . rename . pnf . parse
             _          -> do prg_name <- getProgName
                              putStrLn $ concat ["Usage: ", prg_name, ": ",
                                                              "<input> <output>"]
