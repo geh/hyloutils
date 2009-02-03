@@ -7,7 +7,7 @@ import System.Environment ( getArgs )
 import Control.Applicative ( (<$>) )
 import qualified Data.Set as Set
 
-import HyLo.Model ( Model, (|=), newVal, worlds )
+import HyLo.Model ( Model, (|=), worlds )
 
 import HyLo.Signature.Simple ( NomSymbol, PropSymbol, RelSymbol )
 
@@ -21,9 +21,8 @@ main =
                         fs <- parse <$> readFile ff
                         --
                         let ws = Set.toList (worlds m)
-                        let g = newVal (head ws)
                         --
-                        print $ any (\w -> and [(m,g,w) |= f | f <- fs]) ws
+                        print $ any (\w -> and [(m,w) |= f | f <- fs]) ws
          --
          _        -> putStrLn "Usage: mcheck <model> <formulas>"
 

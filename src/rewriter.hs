@@ -28,8 +28,8 @@ main = do args <- getArgs
                                                              "<input> <output>"]
                              exitFailure
 
-rename :: [Formula NomSymbol (Rewr PropSymbol) RelSymbol StateVar] -> InputFile
-rename fs = map (mapSig id map_prop id id) fs
+rename :: [Formula NomSymbol (Rewr PropSymbol) RelSymbol] -> InputFile
+rename fs = map (mapSig id map_prop id) fs
     where map_prop p = fromMaybe (error "rename?!") (Map.lookup p ren_props)
           ren_props  = evalState (T.mapM renProp all_props) new_props
           new_props  = [PropSymbol (max_orig + 1)..]
