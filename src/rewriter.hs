@@ -22,13 +22,13 @@ main :: IO ()
 main = do args <- getArgs
           case args of
             [inf,outf] -> readFile inf >>=
-                          writeFile outf . write . rename . pnf . parse
+                          writeFile outf . write . rename . pnf . parseOldFormat
             _          -> do prg_name <- getProgName
                              putStrLn $ concat ["Usage: ", prg_name, ": ",
                                                              "<input> <output>"]
                              exitFailure
 
-rename :: [Formula NomSymbol (Rewr PropSymbol) RelSymbol] -> InputFile
+rename :: [Formula NomSymbol (Rewr PropSymbol) RelSymbol] -> OldInputFile
 rename fs = map (mapSig id map_prop id) fs
     where map_prop p = fromMaybe (error "rename?!") (Map.lookup p ren_props)
           ren_props  = evalState (T.mapM renProp all_props) new_props

@@ -14,7 +14,9 @@ Flag static
 
 Executable   mcheck
   Main-is:             mcheck.hs
-  build-depends:       base, containers, hylolib >= 1.3
+  build-depends:       base >= 4, base <5, mtl, containers,
+                       uniplate,
+                       hylolib >= 1.3.1, hylolib < 1.4
   hs-source-dirs:      src
   ghc-options:         -O2 -Wall
 
@@ -23,7 +25,8 @@ Executable   mcheck
 
 Executable   rewriter
   Main-is:             rewriter.hs
-  build-depends:       base, mtl, uniplate, hylolib >= 1.2
+  build-depends:       base >= 4, base <5, containers,
+                       hylolib >= 1.3.1, hylolib < 1.4
   hs-source-dirs:      src
   ghc-options:         -O2 -Wall
 
