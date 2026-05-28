@@ -4,7 +4,6 @@ where
 
 import System.Environment ( getArgs )
 
-import Control.Applicative ( (<$>) )
 import qualified Data.Set as Set
 
 import HyLo.Model ( Model, (|=), worlds )

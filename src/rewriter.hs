@@ -1,3 +1,5 @@
+{-# LANGUAGE FlexibleContexts #-}
+
 module Main ( main )
 
 where
@@ -11,7 +13,7 @@ import HyLo.Signature.Simple
 import Data.Maybe
 import qualified Data.Map as Map
 import qualified Data.Traversable as T
-import Data.Generics.UniplateStr
+import Data.Generics.Uniplate.Operations
 
 import Control.Monad.State
 
@@ -38,6 +40,8 @@ rename fs = map (mapSig id map_prop id) fs
           all_props  = Map.fromList [(p,p) | f <- fs, Prop p <- universe f]
           renProp rp  = case rp of
                            (Orig p) -> return p
-                           (Rewr _) -> do (p:ps) <- get
-                                          put ps
-                                          return p
+                           (Rewr _) -> do ps <- get
+                                          case ps of
+                                            (p:ps') -> do put ps'
+                                                          return p
+                                            []      -> error "rename"
